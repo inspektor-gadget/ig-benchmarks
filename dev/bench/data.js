@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1796919427419,
+  "lastUpdate": 1796920040752,
   "repoUrl": "https://github.com/inspektor-gadget/inspektor-gadget",
   "entries": {
     "Gadget benchmarks": [
@@ -2967398,6 +2967398,132 @@ window.BENCHMARK_DATA = {
             "value": 1279374,
             "unit": "ns/op",
             "extra": "1014 times\n4 procs"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "albancrequy@microsoft.com",
+            "name": "Alban Crequy",
+            "username": "alban"
+          },
+          "committer": {
+            "email": "syed.qasim.sarfraz@gmail.com",
+            "name": "Qasim Sarfraz",
+            "username": "mqasimsarfraz"
+          },
+          "distinct": true,
+          "id": "551bb1181264c2f57fefbdfa4b9e3335ae2607a5",
+          "message": "gadgets/trace_exec: Join args without heap allocations\n\nThe wasm module of trace_exec allocated on every exec event: one append\nper byte of the args buffer, one string per argument, the args slice\nand strings.Join.\n\nAs for trace_dns, the Go runtime's background goroutines only run when\nan exported function yields, and the datasource callback never yields.\nWithout runtime.Gosched() (#5918), the garbage is never reclaimed and\nthe module dies with \"fatal error: out of memory\" after ~200k exec\nevents, after which the gadget silently stops emitting events (#5917).\n\nJoin the NUL-separated args into a preallocated buffer instead. The\nbuffer is big enough for the worst case (every byte is a NUL and\nbecomes a 2-byte separator), so append never grows it. SetString\ncopies the string on the host side, and callbacks are serialized by\nthe wasm operator, so the buffer can be reused for the next event.\n\nThe output is unchanged: the old and new code gave the same result on\n200k random buffers, including empty arguments and incomplete trailing\narguments (which are dropped).\n\nBenchmarks, same 4 argv samples (7 to 1229 bytes):\n\nNative (go test -bench, arm64):\n  before:  3481 ns/op  1632 B/op  33 allocs/op (4-101 allocs per exec)\n  after:    374 ns/op     0 B/op   0 allocs/op\n\nWasm, wazero host calling the exported callback 150k times:\n  before:  122-130 us/call, NumGC 80\n  after:    22-26 us/call, NumGC 0\n\nWasm, memory over time, without runtime.Gosched():\n  before:  out of memory at call 208,335 (13467648 bytes in use)\n  after:   1,000,000 calls, HeapAlloc 39 KB flat, NumGC 0\n\nRelated: #5917\n\nCo-authored-by: Copilot <223556219+Copilot@users.noreply.github.com>\nSigned-off-by: Alban Crequy <albancrequy@microsoft.com>\nSigned-off-by: Qasim Sarfraz <qasimsarfraz@microsoft.com>\nBackport-of: f9727c6bafc9e17ee1433d4faac26331039c6fff\nCo-authored-by: Copilot <223556219+Copilot@users.noreply.github.com>\nCopilot-Session: dcf68510-11b8-4fce-8313-c0b39e600ccb",
+          "timestamp": "2026-12-10T17:18:29+01:00",
+          "tree_id": "9fbc8dfa61be80c17b50a561a22e520b034fe045",
+          "url": "https://github.com/inspektor-gadget/inspektor-gadget/commit/551bb1181264c2f57fefbdfa4b9e3335ae2607a5"
+        },
+        "date": 1796920037669,
+        "tool": "go",
+        "benches": [
+          {
+            "name": "BenchmarkCreateContainerCollection (github.com/inspektor-gadget/inspektor-gadget/pkg/container-collection)",
+            "value": 1107,
+            "unit": "ns/op\t    1440 B/op\t      15 allocs/op",
+            "extra": "1084472 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkCreateContainerCollection (github.com/inspektor-gadget/inspektor-gadget/pkg/container-collection) - ns/op",
+            "value": 1107,
+            "unit": "ns/op",
+            "extra": "1084472 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkCreateContainerCollection (github.com/inspektor-gadget/inspektor-gadget/pkg/container-collection) - B/op",
+            "value": 1440,
+            "unit": "B/op",
+            "extra": "1084472 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkCreateContainerCollection (github.com/inspektor-gadget/inspektor-gadget/pkg/container-collection) - allocs/op",
+            "value": 15,
+            "unit": "allocs/op",
+            "extra": "1084472 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkLookupContainerByMntns (github.com/inspektor-gadget/inspektor-gadget/pkg/container-collection)",
+            "value": 63.37,
+            "unit": "ns/op",
+            "extra": "17928754 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkLookupContainerByNetns (github.com/inspektor-gadget/inspektor-gadget/pkg/container-collection)",
+            "value": 69.76,
+            "unit": "ns/op",
+            "extra": "16897213 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkKernelSymbolAddressJITParsing (github.com/inspektor-gadget/inspektor-gadget/pkg/kallsyms)",
+            "value": 112576827,
+            "unit": "ns/op\t    4216 B/op\t       4 allocs/op",
+            "extra": "10 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkKernelSymbolAddressJITParsing (github.com/inspektor-gadget/inspektor-gadget/pkg/kallsyms) - ns/op",
+            "value": 112576827,
+            "unit": "ns/op",
+            "extra": "10 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkKernelSymbolAddressJITParsing (github.com/inspektor-gadget/inspektor-gadget/pkg/kallsyms) - B/op",
+            "value": 4216,
+            "unit": "B/op",
+            "extra": "10 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkKernelSymbolAddressJITParsing (github.com/inspektor-gadget/inspektor-gadget/pkg/kallsyms) - allocs/op",
+            "value": 4,
+            "unit": "allocs/op",
+            "extra": "10 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkKernelSymbolAddressPreLoading (github.com/inspektor-gadget/inspektor-gadget/pkg/kallsyms)",
+            "value": 294953300,
+            "unit": "ns/op\t79361486 B/op\t  491079 allocs/op",
+            "extra": "4 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkKernelSymbolAddressPreLoading (github.com/inspektor-gadget/inspektor-gadget/pkg/kallsyms) - ns/op",
+            "value": 294953300,
+            "unit": "ns/op",
+            "extra": "4 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkKernelSymbolAddressPreLoading (github.com/inspektor-gadget/inspektor-gadget/pkg/kallsyms) - B/op",
+            "value": 79361486,
+            "unit": "B/op",
+            "extra": "4 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkKernelSymbolAddressPreLoading (github.com/inspektor-gadget/inspektor-gadget/pkg/kallsyms) - allocs/op",
+            "value": 491079,
+            "unit": "allocs/op",
+            "extra": "4 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSingle (github.com/inspektor-gadget/inspektor-gadget/pkg/process-helpers)",
+            "value": 36068,
+            "unit": "ns/op",
+            "extra": "33711 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkAllProcessesSeq (github.com/inspektor-gadget/inspektor-gadget/pkg/process-helpers)",
+            "value": 5345334,
+            "unit": "ns/op",
+            "extra": "220 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkAllProcessesParallel (github.com/inspektor-gadget/inspektor-gadget/pkg/process-helpers)",
+            "value": 2015355,
+            "unit": "ns/op",
+            "extra": "608 times\n4 procs"
           }
         ]
       }
