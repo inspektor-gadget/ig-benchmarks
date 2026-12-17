@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1797480639323,
+  "lastUpdate": 1797495954410,
   "repoUrl": "https://github.com/inspektor-gadget/inspektor-gadget",
   "entries": {
     "Gadget benchmarks": [
@@ -2973330,6 +2973330,132 @@ window.BENCHMARK_DATA = {
             "value": 885603,
             "unit": "ns/op",
             "extra": "1327 times\n4 procs"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "144542684+onkar717@users.noreply.github.com",
+            "name": "Onkar Raghunath Shelke",
+            "username": "onkar717"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": true,
+          "id": "a3049276018d8ab6c5fe7e49741bbb4dc68ed125",
+          "message": "gadgets/trace_oomkill: Explain PAGES and refresh example output (#6054)\n\ngadgets/trace_oomkill: Explain PAGES and refresh example output\n\nPAGES comes from oom_control->totalpages. For a memory cgroup OOM that\nis the memory limit plus the swap the cgroup may use, not the memory\nused by the killed process. Nothing in the docs said so, and a value of\n1081343 pages next to a 128Mi limit is confusing.\n\nAdd a description for the pages field and a short note in the guide\nwith the math for both examples.\n\nThe example output still showed the old MNTNS_ID, FPID, FUID, FGID and\nFCOMM columns. Replace it with output from v0.59.0.\n\nSigned-off-by: Onkar Shelke <shelkeonka@gmail.com>\nCo-authored-by: Onkar Shelke <shelkeonka@gmail.com>",
+          "timestamp": "2026-12-17T10:21:46+02:00",
+          "tree_id": "2214fd5e8a7bcb6e4368ad4b6cccb5f2250b2e84",
+          "url": "https://github.com/inspektor-gadget/inspektor-gadget/commit/a3049276018d8ab6c5fe7e49741bbb4dc68ed125"
+        },
+        "date": 1797495951484,
+        "tool": "go",
+        "benches": [
+          {
+            "name": "BenchmarkCreateContainerCollection (github.com/inspektor-gadget/inspektor-gadget/pkg/container-collection)",
+            "value": 802.1,
+            "unit": "ns/op\t    1472 B/op\t      15 allocs/op",
+            "extra": "1512933 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkCreateContainerCollection (github.com/inspektor-gadget/inspektor-gadget/pkg/container-collection) - ns/op",
+            "value": 802.1,
+            "unit": "ns/op",
+            "extra": "1512933 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkCreateContainerCollection (github.com/inspektor-gadget/inspektor-gadget/pkg/container-collection) - B/op",
+            "value": 1472,
+            "unit": "B/op",
+            "extra": "1512933 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkCreateContainerCollection (github.com/inspektor-gadget/inspektor-gadget/pkg/container-collection) - allocs/op",
+            "value": 15,
+            "unit": "allocs/op",
+            "extra": "1512933 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkLookupContainerByMntns (github.com/inspektor-gadget/inspektor-gadget/pkg/container-collection)",
+            "value": 39.68,
+            "unit": "ns/op",
+            "extra": "30128577 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkLookupContainerByNetns (github.com/inspektor-gadget/inspektor-gadget/pkg/container-collection)",
+            "value": 43.06,
+            "unit": "ns/op",
+            "extra": "27148437 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkKernelSymbolAddressJITParsing (github.com/inspektor-gadget/inspektor-gadget/pkg/kallsyms)",
+            "value": 87644576,
+            "unit": "ns/op\t    4219 B/op\t       4 allocs/op",
+            "extra": "13 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkKernelSymbolAddressJITParsing (github.com/inspektor-gadget/inspektor-gadget/pkg/kallsyms) - ns/op",
+            "value": 87644576,
+            "unit": "ns/op",
+            "extra": "13 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkKernelSymbolAddressJITParsing (github.com/inspektor-gadget/inspektor-gadget/pkg/kallsyms) - B/op",
+            "value": 4219,
+            "unit": "B/op",
+            "extra": "13 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkKernelSymbolAddressJITParsing (github.com/inspektor-gadget/inspektor-gadget/pkg/kallsyms) - allocs/op",
+            "value": 4,
+            "unit": "allocs/op",
+            "extra": "13 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkKernelSymbolAddressPreLoading (github.com/inspektor-gadget/inspektor-gadget/pkg/kallsyms)",
+            "value": 182971641,
+            "unit": "ns/op\t79238116 B/op\t  491068 allocs/op",
+            "extra": "6 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkKernelSymbolAddressPreLoading (github.com/inspektor-gadget/inspektor-gadget/pkg/kallsyms) - ns/op",
+            "value": 182971641,
+            "unit": "ns/op",
+            "extra": "6 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkKernelSymbolAddressPreLoading (github.com/inspektor-gadget/inspektor-gadget/pkg/kallsyms) - B/op",
+            "value": 79238116,
+            "unit": "B/op",
+            "extra": "6 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkKernelSymbolAddressPreLoading (github.com/inspektor-gadget/inspektor-gadget/pkg/kallsyms) - allocs/op",
+            "value": 491068,
+            "unit": "allocs/op",
+            "extra": "6 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSingle (github.com/inspektor-gadget/inspektor-gadget/pkg/process-helpers)",
+            "value": 29913,
+            "unit": "ns/op",
+            "extra": "40159 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkAllProcessesSeq (github.com/inspektor-gadget/inspektor-gadget/pkg/process-helpers)",
+            "value": 4807921,
+            "unit": "ns/op",
+            "extra": "249 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkAllProcessesParallel (github.com/inspektor-gadget/inspektor-gadget/pkg/process-helpers)",
+            "value": 1757475,
+            "unit": "ns/op",
+            "extra": "675 times\n4 procs"
           }
         ]
       }
